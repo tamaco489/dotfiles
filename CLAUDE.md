@@ -17,13 +17,14 @@ macOS 向けの個人 dotfiles リポジトリ。
 bash install.sh
 ```
 
-| Source                   | Symlink target                                                       |
-| ------------------------ | -------------------------------------------------------------------- |
-| `zsh/.zshrc`             | `~/.zshrc`                                                           |
-| `nvim/`                  | `~/.config/nvim`                                                     |
-| `git/.gitconfig`         | `~/.gitconfig`                                                       |
-| `starship/starship.toml` | `~/.config/starship.toml`                                            |
-| `ghostty/config.ghostty` | `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` |
+| Source                         | Symlink target                                                       |
+| ------------------------------ | -------------------------------------------------------------------- |
+| `zsh/.zshrc`                   | `~/.zshrc`                                                           |
+| `nvim/`                        | `~/.config/nvim`                                                     |
+| `git/.gitconfig`               | `~/.gitconfig`                                                       |
+| `starship/starship.toml`       | `~/.config/starship.toml`                                            |
+| `ghostty/config.ghostty`       | `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` |
+| `claude/statusline-command.sh` | `~/.claude/statusline-command.sh`                                    |
 
 ## 構成概要
 
@@ -32,6 +33,7 @@ bash install.sh
 - **`starship/starship.toml`** — プロンプト設定: ディレクトリ省略・git ブランチ/ステータス/メトリクス
 - **`ghostty/config.ghostty`** — Ghostty ターミナルの外観設定 (背景透過度など)
 - **`nvim/`** — LazyVim ベースの Neovim 設定。extras で Go / TypeScript / JSON を有効化。`lua/config/` に options・keymaps・lazy を配置し、`lua/plugins/` にプラグイン追加設定を置く
+- **`claude/statusline-command.sh`** — Claude Code のステータスライン (モデル・ディレクトリ・ブランチ・コンテキスト使用率・コスト・経過時間)。`~/.claude/settings.json` の `statusLine` から呼ぶ
 
 ## 制約事項
 
