@@ -13,7 +13,7 @@ macOS (Apple Silicon) 向けの個人 dotfiles。
 ```
 
 ```sh
-brew install git gh ghq fzf starship neovim asdf \
+brew install jq git gh ghq fzf starship neovim asdf \
  zsh-syntax-highlighting zsh-autosuggestions python@3.12
 ```
 
@@ -39,13 +39,14 @@ bash ~/dotfiles/install.sh
 exec zsh
 ```
 
-| Source                   | Symlink target                                                       |
-| ------------------------ | -------------------------------------------------------------------- |
-| `zsh/.zshrc`             | `~/.zshrc`                                                           |
-| `nvim/`                  | `~/.config/nvim`                                                     |
-| `git/.gitconfig`         | `~/.gitconfig`                                                       |
-| `starship/starship.toml` | `~/.config/starship.toml`                                            |
-| `ghostty/config.ghostty` | `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` |
+| Source                         | Symlink target                                                       |
+| ------------------------------ | -------------------------------------------------------------------- |
+| `zsh/.zshrc`                   | `~/.zshrc`                                                           |
+| `nvim/`                        | `~/.config/nvim`                                                     |
+| `git/.gitconfig`               | `~/.gitconfig`                                                       |
+| `starship/starship.toml`       | `~/.config/starship.toml`                                            |
+| `ghostty/config.ghostty`       | `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` |
+| `claude/statusline-command.sh` | `~/.claude/statusline-command.sh`                                    |
 
 ### 3. 実行後の作業
 
@@ -75,6 +76,14 @@ exec zsh
 
 - fzf のキーバインドを使う場合は `$(brew --prefix)/opt/fzf/install` を実行する
 - Neovim の初回起動時に LazyVim がプラグインを自動インストールする
+- Claude Code のステータスラインを使う場合は、`~/.claude/settings.json` に次を追加し、Claude Code を起動し直す (`settings.json` は端末ごとの設定を含むため、リンクせずに手で追加する)
+
+  ```json
+  "statusLine": {
+    "type": "command",
+    "command": "sh ~/.claude/statusline-command.sh"
+  }
+  ```
 
 ## 注意事項
 
