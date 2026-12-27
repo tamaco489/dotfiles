@@ -30,10 +30,10 @@ alias history='history -500'
 # zsh plugins
 # =================================================================
 # コマンドのシンタックスハイライト
-source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+source "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 
 # 過去のコマンド履歴から自動補完候補を表示
-source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+source "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 
 
 # =================================================================
@@ -58,7 +58,8 @@ export FZF_DEFAULT_OPTS='--height 40% --reverse --border'
 # =================================================================
 # ghq で管理しているリポジトリに移動する
 function g() {
-  local repo=$(ghq list | fzf --preview "ls -la $(ghq root)/{}")
+  local repo
+  repo=$(ghq list | fzf --preview "ls -la $(ghq root)/{}")
   if [ -n "$repo" ]; then
     cd "$(ghq root)/$repo"
   fi
