@@ -74,7 +74,7 @@ alias ghr="gh api --paginate /user/repos --jq '.[].full_name' | fzf"
 # [git]
 # general
 alias gitcfu="git config --local user.name 'tamaco489'"
-alias gitcfe="git config --local user.email 'tamaco489@gmail.com'"
+alias gitcfe="git config --local user.email '189016912+tamaco489@users.noreply.github.com'"
 
 # tag
 alias gittl="git tag -l --sort=-v:refname | head -n 3"
