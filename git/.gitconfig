@@ -37,3 +37,6 @@
 	helper =
 	# gh auth login で取得したトークンを使う
 	helper = !/opt/homebrew/bin/gh auth git-credential
+[user]
+	name = tamaco489
+	email = 189016912+tamaco489@users.noreply.github.com
