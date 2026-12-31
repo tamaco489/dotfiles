@@ -104,7 +104,6 @@ alias ghql="ghq list -p"
 # ========================================================================
 # claude
 # ========================================================================
-alias claude-auto='claude --dangerously-skip-permissions'
 alias claude-mine='code ~/.claude/CLAUDE.md'
 
 
@@ -125,7 +124,11 @@ alias md-lint-cnf="code ~/.markdownlint.yaml"
 # ========================================================================
 # language
 # ========================================================================
+# python
 export PATH="/opt/homebrew/opt/python@3.12/libexec/bin:$PATH"
+
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"
 
 
 # ========================================================================
