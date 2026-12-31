@@ -1,3 +1,6 @@
+# zsh は ShellCheck の対象外で誤検知が出るため除外する (理由は .shellcheckrc)
+# shellcheck disable=SC1090,SC1091,SC2034
+
 # ========================================================================
 # os
 # ========================================================================
@@ -129,7 +132,7 @@ export PATH="/opt/homebrew/opt/python@3.12/libexec/bin:$PATH"
 
 # opencode
 export PATH="$HOME/.opencode/bin:$PATH"
-
+export OPENCODE_DISABLE_CLAUDE_CODE=1
 
 # ========================================================================
 # asdf
