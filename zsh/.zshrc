@@ -111,6 +111,29 @@ alias claude-mine='code ~/.claude/CLAUDE.md'
 
 
 # ========================================================================
+# opencode
+# ========================================================================
+export PATH="$HOME/.opencode/bin:$PATH"
+export OPENCODE_DISABLE_CLAUDE_CODE=1
+
+# llama.cpp
+# ローカル LLM のサーバーを起動する
+function llama-qwen() {
+  llama-server \
+    --host 127.0.0.1 \
+    --port 9931 \
+    -hf unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ3_XXS \
+    --alias qwen3.6-35b \
+    --no-mmproj \
+    -c 32768 \
+    -np 1 \
+    --jinja \
+    --reasoning off \
+    "$@"
+}
+
+
+# ========================================================================
 # docker
 # ========================================================================
 alias dspa="docker system prune -a"
@@ -130,9 +153,6 @@ alias md-lint-cnf="code ~/.markdownlint.yaml"
 # python
 export PATH="/opt/homebrew/opt/python@3.12/libexec/bin:$PATH"
 
-# opencode
-export PATH="$HOME/.opencode/bin:$PATH"
-export OPENCODE_DISABLE_CLAUDE_CODE=1
 
 # ========================================================================
 # asdf
