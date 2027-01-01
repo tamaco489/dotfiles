@@ -132,6 +132,23 @@ function llama-qwen() {
     "$@"
 }
 
+# ローカル LLM のサーバーを止める (終わるまで最大 10 秒待つ)
+function llama-stop() {
+  if ! pkill -x llama-server; then
+    echo "llama-server is not running"
+    return 0
+  fi
+  for _ in {1..10}; do
+    if ! pgrep -x llama-server > /dev/null; then
+      echo "llama-server stopped"
+      return 0
+    fi
+    sleep 1
+  done
+  echo "llama-server is still running"
+  return 1
+}
+
 
 # ========================================================================
 # docker
